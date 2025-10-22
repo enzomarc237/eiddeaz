@@ -2,7 +2,7 @@ import os
 from fastapi import Depends, HTTPException, status
 from fastapi.security import APIKeyHeader
 from fastmcp import FastMCP, Tool, create_tool_decorator
-from mock_data import screenshots, design_specifications
+from mock_data import screenshots, design_specifications, projects
 
 API_KEY = os.environ.get("API_KEY", "your-secret-api-key")
 api_key_header = APIKeyHeader(name="Authorization")
@@ -74,6 +74,43 @@ class GetDesignSpecificationsTool(Tool):
                 return design_specifications.get(design_spec_id, {"error": "Design specification not found."})
         return {"error": "Screenshot not found."}
 
+@design_vault_tool
+class AnalyzeScreenshotTool(Tool):
+    """Analyzes a screenshot and returns design specifications."""
+
+    def __init__(self):
+        super().__init__(
+            name="analyze_screenshot",
+            description="Analyzes a screenshot and returns design specifications.",
+        )
+
+    async def run(self, image_path: str, **kwargs):
+        return {
+            "design_specifications": {
+                "id": "ds-003",
+                "screenshotId": "ss-003",
+                "createdAt": "2025-10-22T12:00:00Z",
+                "updatedAt": "2025-10-22T12:00:00Z",
+                "typography": {
+                    "fontFamilies": [],
+                    "fontSizes": [],
+                    "styles": {},
+                },
+                "colors": {
+                    "palette": [],
+                },
+                "layout": {
+                    "type": "grid",
+                    "columns": 12,
+                    "gutterWidth": "24px",
+                    "maxWidth": "1200px",
+                },
+                "components": [],
+            },
+            "categories": ["new", "uploaded", "mobile"],
+            "tags": ["button", "text-input", "dark-mode"],
+        }
+
 if __name__ == "__main__":
     server = FastMCP(
         server_label="DesignVault MCP Server",
@@ -82,6 +119,21 @@ if __name__ == "__main__":
             ListScreenshotsTool(),
             GetScreenshotMetadataTool(),
             GetDesignSpecificationsTool(),
+            AnalyzeScreenshotTool(),
+            ListProjectsTool(),
         ],
     )
     server.run()
+
+@design_vault_tool
+class ListProjectsTool(Tool):
+    """Lists all available projects."""
+
+    def __init__(self):
+        super().__init__(
+            name="list_projects",
+            description="Returns a list of all projects.",
+        )
+
+    async def run(self, **kwargs):
+        return projects

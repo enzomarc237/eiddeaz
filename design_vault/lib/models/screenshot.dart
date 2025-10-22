@@ -23,6 +23,9 @@ class Screenshot extends HiveObject {
   final List<String> tags;
 
   @HiveField(6)
+  final List<String> categories;
+
+  @HiveField(7)
   final String projectId;
 
   @HiveField(7)
@@ -54,6 +57,7 @@ class Screenshot extends HiveObject {
     String? imagePath,
     String? thumbnailPath,
     List<String>? tags,
+    List<String>? categories,
     String? projectId,
     String? designSpecId,
     DateTime? createdAt,
@@ -66,6 +70,7 @@ class Screenshot extends HiveObject {
       imagePath: imagePath ?? this.imagePath,
       thumbnailPath: thumbnailPath ?? this.thumbnailPath,
       tags: tags ?? this.tags,
+      categories: categories ?? this.categories,
       projectId: projectId ?? this.projectId,
       designSpecId: designSpecId ?? this.designSpecId,
       createdAt: createdAt ?? this.createdAt,
@@ -81,6 +86,7 @@ class Screenshot extends HiveObject {
       'imagePath': imagePath,
       'thumbnailPath': thumbnailPath,
       'tags': tags,
+      'categories': categories,
       'projectId': projectId,
       'designSpecId': designSpecId,
       'createdAt': createdAt.toIso8601String(),
@@ -96,6 +102,7 @@ class Screenshot extends HiveObject {
       imagePath: json['imagePath'],
       thumbnailPath: json['thumbnailPath'],
       tags: List<String>.from(json['tags']),
+      categories: List<String>.from(json['categories']),
       projectId: json['projectId'],
       designSpecId: json['designSpecId'],
       createdAt: DateTime.parse(json['createdAt']),

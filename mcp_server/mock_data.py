@@ -25,6 +25,16 @@ screenshots = [
     },
 ]
 
+projects = [
+    {
+        "id": "proj-001",
+        "name": "Mobile App Redesign",
+        "description": "A complete redesign of the mobile app.",
+        "createdAt": "2025-10-20T09:00:00Z",
+        "updatedAt": "2025-10-20T09:00:00Z",
+    }
+]
+
 design_specifications = {
     "ds-001": {
         "id": "ds-001",
