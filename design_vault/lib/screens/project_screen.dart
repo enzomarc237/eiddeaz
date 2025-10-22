@@ -8,7 +8,7 @@ class ProjectScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final projects = mockData['screenshots'] as List<Map<String, dynamic>>;
+    final projects = mockData['projects'] as List<Map<String, dynamic>>;
 
     return MacosScaffold(
       children: [

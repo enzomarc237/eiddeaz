@@ -1,8 +1,23 @@
+import os
+from fastapi import Depends, HTTPException, status
+from fastapi.security import APIKeyHeader
 from fastmcp import FastMCP, Tool, create_tool_decorator
 from mock_data import screenshots, design_specifications
 
+API_KEY = os.environ.get("API_KEY", "your-secret-api-key")
+api_key_header = APIKeyHeader(name="Authorization")
+
+async def get_api_key(api_key: str = Depends(api_key_header)):
+    if api_key == API_KEY:
+        return api_key
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid API Key",
+        )
+
 # Create a tool decorator for the DesignVault MCP Server
-design_vault_tool = create_tool_decorator()
+design_vault_tool = create_tool_decorator(dependencies=[Depends(get_api_key)])
 
 @design_vault_tool
 class ListScreenshotsTool(Tool):
@@ -14,8 +29,17 @@ class ListScreenshotsTool(Tool):
             description="Returns a list of all screenshots in the repository.",
         )
 
-    async def run(self, **kwargs):
-        return screenshots
+    async def run(self, tags: list[str] = None, project_id: str = None, **kwargs):
+        filtered_screenshots = screenshots
+        if tags:
+            filtered_screenshots = [
+                s for s in filtered_screenshots if any(tag in s["tags"] for tag in tags)
+            ]
+        if project_id:
+            filtered_screenshots = [
+                s for s in filtered_screenshots if s["projectId"] == project_id
+            ]
+        return filtered_screenshots
 
 @design_vault_tool
 class GetScreenshotMetadataTool(Tool):
